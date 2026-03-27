@@ -1,0 +1,335 @@
+/*
+  Mounir Jaber AI Webinar Landing Page
+  Design System Tokens matched to mounirjaber.de/yoga-urlaub/
+*/
+
+:root {
+    /* 
+      Extracted color palette:
+      Grounded, calming, warm & trustworthy. 
+      Using the verified hex codes and adding a slight warm tint to the f5f5f5 for that grounded vibe.
+    */
+    --bg-white: #FFFFFF;
+    --bg-light: #F9F8F6; /* A softer, earthy off-white compared to F5F5F5 */
+    --bg-dark: #3A3A3A;
+    
+    --text-main: #4B4F58;
+    --text-heading: #3A3A3A;
+    --text-light: #FAFAFA;
+
+    --accent-blue: #0170B9; /* From Astra global colors */
+    --accent-hover: #015993; /* Darker shade of the blue for hover states */
+    --earthy-accent: #C2A88E; /* Complementary soft gold/earthy accent for yoga feel */
+
+    --font-system: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    
+    --spacing-xs: 1rem;
+    --spacing-sm: 2rem;
+    --spacing-md: 4rem;
+    --spacing-lg: 6rem;
+    --spacing-xl: 8rem;
+
+    --border-radius: 8px;
+    --border-radius-large: 16px;
+    
+    --transition-speed: 0.3s;
+}
+
+/* Reset & Base */
+*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+    font-size: 16px; /* Base size */
+}
+
+body {
+    font-family: var(--font-system);
+    color: var(--text-main);
+    background-color: var(--bg-white);
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+/* Typography */
+h1, h2, h3, h4 {
+    color: var(--text-heading);
+    font-weight: 600;
+    line-height: 1.25;
+    margin-bottom: var(--spacing-sm);
+}
+
+h1 {
+    font-size: clamp(2.25rem, 5vw, 3.5rem);
+    letter-spacing: -0.02em;
+}
+
+h2 {
+    font-size: clamp(1.75rem, 4vw, 2.5rem);
+}
+
+h3 {
+    font-size: 1.25rem;
+}
+
+p {
+    margin-bottom: var(--spacing-xs);
+    font-size: 1.125rem;
+}
+
+p:last-child {
+    margin-bottom: 0;
+}
+
+.text-center { text-align: center; }
+
+.highlight {
+    color: var(--earthy-accent);
+}
+
+/* Layout Containers */
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 var(--spacing-sm);
+}
+
+.two-col-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--spacing-lg);
+    align-items: center;
+}
+
+.section-bg-light { background-color: var(--bg-light); }
+.section-bg-dark { 
+    background-color: var(--bg-dark); 
+    color: var(--text-light);
+}
+.section-bg-dark h2, .section-bg-dark p {
+    color: var(--text-light);
+}
+
+/* UI Elements */
+.badge {
+    display: inline-block;
+    padding: 0.5rem 1rem;
+    background-color: rgba(1, 112, 185, 0.1);
+    color: var(--accent-blue);
+    border-radius: 30px;
+    font-size: 0.875rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: var(--spacing-sm);
+}
+
+.pre-title {
+    display: block;
+    color: var(--earthy-accent);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: 0.5rem;
+}
+
+.cta-button {
+    display: inline-block;
+    background-color: var(--accent-blue);
+    color: #FFF;
+    text-decoration: none;
+    padding: 1rem 2.5rem;
+    border-radius: 30px; /* Pillow-shaped friendly button */
+    font-weight: 600;
+    font-size: 1.125rem;
+    transition: all var(--transition-speed) ease;
+    box-shadow: 0 4px 15px rgba(1, 112, 185, 0.2);
+    border: 2px solid var(--accent-blue);
+}
+
+.cta-button:hover {
+    background-color: var(--accent-hover);
+    border-color: var(--accent-hover);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(1, 112, 185, 0.3);
+}
+
+.cta-button.large-button {
+    padding: 1.25rem 3rem;
+    font-size: 1.25rem;
+}
+
+.rounded-image {
+    width: 100%;
+    height: auto;
+    border-radius: var(--border-radius-large);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.06);
+    object-fit: cover;
+}
+
+/* Sections */
+
+/* Hero */
+.hero-section {
+    padding: calc(var(--spacing-xl) + 2rem) 0 var(--spacing-xl);
+    background: linear-gradient(to bottom, var(--bg-white), var(--bg-light));
+    text-align: center;
+}
+
+.hero-content {
+    max-width: 900px;
+}
+
+.hero-content p.sub-headline {
+    font-size: clamp(1.125rem, 2vw, 1.35rem);
+    color: var(--text-main);
+    margin-bottom: var(--spacing-md);
+    max-width: 750px;
+    margin-inline: auto;
+}
+
+/* Pain Point */
+.pain-point-section {
+    padding: var(--spacing-xl) 0;
+}
+
+.section-header {
+    margin-bottom: var(--spacing-md);
+}
+
+.content-box {
+    background-color: var(--bg-white);
+    padding: var(--spacing-md);
+    border-radius: var(--border-radius-large);
+    max-width: 800px;
+    margin: 0 auto;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.03);
+    border-left: 6px solid var(--earthy-accent);
+}
+
+/* Solution */
+.solution-section {
+    padding: var(--spacing-xl) 0;
+}
+
+/* Webinar Contents */
+.webinar-content-section {
+    padding: var(--spacing-xl) 0;
+}
+
+.benefits-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: var(--spacing-sm);
+}
+
+.benefit-card {
+    background-color: var(--bg-white);
+    padding: var(--spacing-sm) var(--spacing-sm) calc(var(--spacing-sm) + 1rem);
+    border-radius: var(--border-radius-large);
+    box-shadow: 0 5px 20px rgba(0,0,0,0.02);
+    transition: transform var(--transition-speed) ease;
+}
+
+.benefit-card:hover {
+    transform: translateY(-5px);
+}
+
+.benefit-card .icon {
+    font-size: 2.5rem;
+    margin-bottom: var(--spacing-xs);
+    background: rgba(194, 168, 142, 0.1); /* Earthy tint background */
+    width: 70px;
+    height: 70px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+}
+
+/* Authority */
+.authority-section {
+    padding: var(--spacing-xl) 0;
+}
+
+/* Footer & Final CTA */
+.footer-cta-section {
+    padding: var(--spacing-xl) 0 var(--spacing-xs);
+}
+
+.footer-cta-section .cta-wrapper {
+    margin-top: var(--spacing-md);
+    margin-bottom: var(--spacing-lg);
+}
+
+.secure-text {
+    margin-top: 1rem;
+    font-size: 0.875rem;
+    opacity: 0.8;
+}
+
+.footer-bottom {
+    border-top: 1px solid rgba(255,255,255,0.1);
+    padding-top: var(--spacing-sm);
+    margin-top: var(--spacing-lg);
+}
+
+.flex-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.875rem;
+    opacity: 0.7;
+}
+
+.legal-links a {
+    color: var(--text-light);
+    text-decoration: none;
+    margin-left: 1rem;
+}
+
+.legal-links a:hover {
+    text-decoration: underline;
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+    .two-col-grid {
+        grid-template-columns: 1fr;
+        gap: var(--spacing-md);
+    }
+    
+    .reverse-mobile .authority-image-placeholder {
+        order: 2;
+    }
+    .reverse-mobile .authority-text {
+        order: 1;
+    }
+}
+
+@media (max-width: 600px) {
+    :root {
+        --spacing-md: 2rem;
+        --spacing-lg: 3rem;
+        --spacing-xl: 4rem;
+    }
+    
+    .flex-footer {
+        flex-direction: column;
+        gap: 1rem;
+    }
+    
+    .legal-links a {
+        margin: 0 0.5rem;
+    }
+    
+    .cta-button {
+        width: 100%;
+        text-align: center;
+    }
+}
